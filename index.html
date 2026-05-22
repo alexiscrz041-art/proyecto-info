@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portafolio TIC'S</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@300;400;600&family=Caveat:wght@600&family=Space+Mono&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --fondo:   #0a0f1e;
+      --fondo2:  #101828;
+      --acento:  #00e5ff;
+      --acento2: #ff4d6d;
+      --acento3: #7bed9f;
+      --acento4: #ffd700;
+      --texto:   #e0e6f0;
+      --dim:     #8899aa;
+      --tarjeta: #141e33;
+      --borde:   rgba(0,229,255,0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Exo 2', sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0,229,255,0.07) 0%, transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(255,77,109,0.07) 0%, transparent 50%),
+        radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    div#encabezado {
+      text-align: center;
+      padding: 64px 20px 44px;
+      border-bottom: 1px solid var(--borde);
+    }
+    div#encabezado h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--acento);
+      text-shadow: 0 0 32px rgba(0,229,255,0.35);
+    }
+    div#encabezado p.subtitulo {
+      font-family: 'Space Mono', monospace;
+      color: var(--dim);
+      margin-top: 14px;
+      font-size: 0.9rem;
+      letter-spacing: 2.5px;
+    }
+    div#encabezado p.mi-nombre {
+      font-family: 'Caveat', cursive;
+      color: var(--acento2);
+      font-size: 1.8rem;
+      margin-top: 10px;
+    }
+
+    div#navegacion {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 26px 20px;
+      background: var(--fondo2);
+      border-bottom: 1px solid var(--borde);
+    }
+    div#navegacion a {
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-decoration: none;
+      color: var(--dim);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      transition: all 0.25s;
+    }
+    div#navegacion a:hover {
+      color: var(--acento);
+      border-color: var(--acento);
+      box-shadow: 0 0 12px rgba(0,229,255,0.2);
+    }
+
+    div#contenido {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 70px 20px 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+    }
+
+    /* Tarjeta: imagen izquierda | texto derecha */
+    div.semestre {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: box-shadow 0.3s;
+    }
+    div.semestre:hover {
+      box-shadow: 0 16px 50px rgba(0,0,0,0.45);
+    }
+
+    /* Imagen */
+    div.col-imagen {
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid var(--borde);
+    }
+    div.col-imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    div.col-imagen div.ph {
+      width: 100%;
+      height: 100%;
+      min-height: 280px;
+      background: #0d1525;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--dim);
+      text-align: center;
+      padding: 24px;
+    }
+    div.col-imagen div.ph span { font-size: 2.4rem; }
+
+    /* Texto */
+    div.col-texto {
+      padding: 32px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    div.col-texto p.num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    div.col-texto h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 2px;
+      line-height: 1.35;
+    }
+    div.col-texto div.tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    div.col-texto div.tags span {
+      font-family: 'Exo 2', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid;
+    }
+    div.col-texto p.cuerpo {
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 300;
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: var(--dim);
+    }
+
+    /* Colores por semestre */
+    div.semestre.s3 { border-color: rgba(0,229,255,0.2); }
+    div.semestre.s3 p.num  { color: var(--acento); }
+    div.semestre.s3 h2     { color: var(--acento); }
+    div.semestre.s3 div.tags span { color: var(--acento); border-color: rgba(0,229,255,0.35); background: rgba(0,229,255,0.07); }
+
+    div.semestre.s4 { border-color: rgba(255,77,109,0.2); }
+    div.semestre.s4 p.num  { color: var(--acento2); }
+    div.semestre.s4 h2     { color: var(--acento2); }
+    div.semestre.s4 div.tags span { color: var(--acento2); border-color: rgba(255,77,109,0.35); background: rgba(255,77,109,0.07); }
+
+    div.semestre.s5 { border-color: rgba(123,237,159,0.2); }
+    div.semestre.s5 p.num  { color: var(--acento3); }
+    div.semestre.s5 h2     { color: var(--acento3); }
+    div.semestre.s5 div.tags span { color: var(--acento3); border-color: rgba(123,237,159,0.35); background: rgba(123,237,159,0.07); }
+
+    div.semestre.s6 { border-color: rgba(255,215,0,0.2); }
+    div.semestre.s6 p.num  { color: var(--acento4); }
+    div.semestre.s6 h2     { color: var(--acento4); }
+    div.semestre.s6 div.tags span { color: var(--acento4); border-color: rgba(255,215,0,0.35); background: rgba(255,215,0,0.07); }
+
+    div#pie {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid var(--borde);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--dim);
+      letter-spacing: 1.5px;
+    }
+    div#pie span {
+      font-family: 'Caveat', cursive;
+      font-size: 1.1rem;
+      color: var(--acento);
+    }
+
+    @media (max-width: 650px) {
+      div.semestre { grid-template-columns: 1fr; }
+      div.col-imagen { border-right: none; border-bottom: 1px solid var(--borde); }
+      div.col-imagen div.ph { min-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="encabezado">
+    <h1>PORTAFOLIO TIC'S</h1>
+    <p class="subtitulo">TECNOLOGÍAS DE LA INFORMACIÓN Y COMUNICACIÓN</p>
+        <p class="mi-nombre">Alexis Vladimir Cameras Cruz</p>
+  </div>
+
+  <div id="navegacion">
+    <a href="#tercer">3er Semestre</a>
+    <a href="#cuarto">4to Semestre</a>
+    <a href="#quinto">5to Semestre</a>
+    <a href="#sexto">6to Semestre</a>
+  </div>
+
+  <div id="contenido">
+
+    <!-- 3er SEMESTRE -->
+    <div class="semestre s3" id="tercer">
+      <div class="col-imagen">
+        <img src="imagenes/3er semestre.png"> 
+      </div>
+      <div class="col-texto">
+        <p class="num">Tercer semestre</p>
+        <h2>GESTIÓN DOCUMENTAL Y DATOS</h2>
+        <div class="tags">
+          <span>Gestión de archivo de texto</span>
+          <span>Hoja de cálculo</span>
+        </div>
+        <p class="cuerpo">
+          Durante el tercer semestre desarrollé habilidades esenciales para el manejo de la información digital. En gestión de archivo de texto aprendí a crear y dar formato a documentos profesionales en Microsoft Word, usando estilos, tablas y plantillas. En hoja de cálculo trabajé con Excel aplicando fórmulas como SUMA, PROMEDIO y BUSCARV, construyendo gráficos y tablas dinámicas para analizar datos. Ambas herramientas me dieron una base sólida para organizar y presentar información de manera eficiente en cualquier entorno académico o laboral.
+        </p>
+      </div>
+    </div>
+
+    <!-- 4to SEMESTRE -->
+    <div class="semestre s4" id="cuarto">
+      <div class="col-imagen">
+      <img src="imagenes/4to semestre.png"> 
+      </div>
+      <div class="col-texto">
+        <p class="num">Cuarto semestre</p>
+        <h2>CONECTIVIDAD Y SOPORTE TÉCNICO</h2>
+        <div class="tags">
+          <span>Comunidades virtuales</span>
+          <span>Mantenimiento y redes de cómputo</span>
+        </div>
+        <p class="cuerpo">
+          En el cuarto semestre entendí cómo personas y equipos se conectan, tanto social como técnicamente. En comunidades virtuales analicé plataformas de colaboración en línea, practiqué la netiqueta e identifiqué riesgos como el ciberacoso. En mantenimiento y redes de cómputo aprendí a realizar limpieza de componentes, diagnóstico de fallas y configuración básica de redes locales, estudiando topologías, protocolos TCP/IP y dispositivos como routers y switches. Estos conocimientos me permitieron comprender el ciclo completo de la conectividad digital.
+        </p>
+      </div>
+    </div>
+
+    <!-- 5to SEMESTRE -->
+    <div class="semestre s5" id="quinto">
+      <div class="col-imagen">
+        <img src="imagenes/5to semestre.png"> 
+      </div>
+      <div class="col-texto">
+        <p class="num">Quinto semestre</p>
+        <h2>DATOS, SISTEMAS Y LÓGICA</h2>
+        <div class="tags">
+          <span>Sistema de información</span>
+          <span>Programación</span>
+        </div>
+        <p class="cuerpo">
+          El quinto semestre me enseñó cómo las organizaciones gestionan su información y cómo se construyen soluciones tecnológicas para resolver problemas reales. En sistemas de información estudié sus componentes y tipos, y practiqué el diseño de bases de datos relacionales en Microsoft Access. En programación aprendí pensamiento algorítmico, estructuras de control y funciones, escribiendo mis primeros programas funcionales. Ambos submódulos se complementan: programar es la forma de construir los sistemas de información que sostienen el mundo digital.
+        </p>
+      </div>
+    </div>
+
+    <!-- 6to SEMESTRE -->
+    <div class="semestre s6" id="sexto">
+      <div class="col-imagen">
+      <img src="imagenes/6to semestre.png"> 
+      </div>
+      <div class="col-texto">
+        <p class="num">Sexto semestre</p>
+        <h2>CREACIÓN Y COMUNICACIÓN VISUAL</h2>
+        <div class="tags">
+          <span>Páginas web</span>
+          <span>Diseño digital</span>
+        </div>
+        <p class="cuerpo">
+          En el sexto semestre integré tecnología y creatividad visual. En páginas web aprendí a estructurar sitios con HTML5, darles estilo con CSS3 y agregar interactividad con JavaScript, aplicando diseño responsivo y conociendo el proceso completo de publicación en línea. En diseño digital utilicé herramientas como Photoshop y Canva para crear composiciones aplicando principios de color, tipografía y jerarquía visual. Al combinar ambos submódulos comprendí que un buen sitio no solo funciona correctamente, sino que también comunica de manera clara y profesional.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="pie">
+    PORTAFOLIO TIC'S
+  </div>
+
+</body>
+</html>
